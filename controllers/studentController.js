@@ -68,4 +68,18 @@ const StudentInfo  = require("../models/Student");
     }
 }
 
- module.exports = {createStudentinfo, getStudentsData, getSingleStudentData, updateStudentData};
+const deleteStudentRecord = async(req, resp)=>{
+    try{
+        const deleteStudent = await StudentInfo.findByIdAndDelete(req.params.id)
+            if (!deleteStudent) {
+            return resp.status(404).json({ message: "Student not found" });
+            }
+        resp.status(204).send()
+    }
+    catch(error){
+        console.error("Error updating student:", error);
+        resp.status(500).json({ message: "Server Error" });
+    }
+}
+
+ module.exports = {createStudentinfo, getStudentsData, getSingleStudentData, updateStudentData, deleteStudentRecord};

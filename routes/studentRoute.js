@@ -12,5 +12,7 @@ router.get("/students/:id", stuController.getSingleStudentData);// u can check d
 
 router.put("/update-student/:id", stuController.updateStudentData);
 
+router.delete("/delete-student/:id", stuController.deleteStudentRecord);
+
 
 module.exports = router
